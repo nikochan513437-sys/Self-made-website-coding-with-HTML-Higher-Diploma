@@ -1,0 +1,656 @@
+/* ==========================================
+   Reset and Global Layout Styles
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #111218;
+    color: #f4f4f9;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px; /* Standard fit for 1280 and 1920 screen widths */
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+/* ==========================================
+   Navigation Bar Styles
+   ========================================== */
+.main-header {
+    background-color: #1c1d27;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    border-bottom: 3px solid #debc70; /* Genshin-themed gold color */
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #debc70;
+}
+
+.nav-menu ul {
+    list-style: none;
+    display: flex;
+}
+
+.nav-menu ul li {
+    margin-left: 20px;
+}
+
+.nav-menu ul li a {
+    color: #f4f4f9;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.nav-menu ul li a:hover, 
+.nav-menu ul li a.active {
+    color: #debc70;
+}
+
+/* ==========================================
+   Introduction (Web Aim) Section
+   ========================================== */
+.intro-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('../images/banner.jpg') no-repeat center center/cover;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.intro-section h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #debc70;
+}
+
+.web-aim {
+    font-size: 18px;
+    max-width: 800px;
+    margin: 0 auto;
+    color: #e1e1e6;
+}
+
+/* ==========================================
+   Responsive Responsive Image Grid
+   ========================================== */
+.gallery-section {
+    padding: 50px 0;
+    text-align: center;
+}
+
+.gallery-section h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #f4f4f9;
+}
+
+.image-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+.gallery-item {
+    flex: 1 1 calc(33.333% - 20px); /* 3 items per row on large screens */
+    min-width: 280px; /* Prevents shrinking too far on smaller screens */
+    background-color: #1c1d27;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #333441;
+    transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-5px); /* Visual effect to arouse visitor interest */
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Keeps aspect ratio clean */
+    display: block;
+}
+
+.caption {
+    padding: 15px;
+    font-weight: bold;
+    font-size: 16px;
+    background-color: #1c1d27;
+    color: #debc70;
+}
+
+/* ==========================================
+   Footer Styles
+   ========================================== */
+.main-footer {
+    background-color: #0d0e12;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 14px;
+    color: #777;
+    border-top: 1px solid #222;
+}
+
+.external-links {
+    margin-top: 10px;
+}
+
+.external-links a {
+    color: #debc70;
+    text-decoration: none;
+}
+
+.external-links a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   Fixed Audio Control Button Styles
+   ========================================== */
+.music-btn {
+    position: fixed;
+    bottom: 30px;      /* 30px distance from the bottom edge */
+    left: 30px;        /* 30px distance from the left edge */
+    width: 50px;       /* Width of the circle */
+    height: 50px;      /* Height of the circle */
+    border-radius: 50%;/* Creates a perfect circle layout */
+    background-color: #1c1d27; /* Matches the overall website dark theme */
+    border: 2px solid #debc70;  /* Genshin-themed signature gold border */
+    color: #debc70;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;     /* Ensures it floats strictly above all page content blocks */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5); /* Subtle shadow effect for separation */
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+/* Hover dynamic effect to satisfy assignment requirement for arousing visitor interest */
+.music-btn:hover {
+    transform: scale(1.1); /* Scales up slightly on mouse hover */
+    background-color: #252735;
+}
+
+/* Active click visual feedback */
+.music-btn:active {
+    transform: scale(0.95);
+}
+
+.video-section {
+    padding: 60px 0;
+    text-align: center;
+}
+
+.video-section h2 {
+    font-size: 36px;
+    color: #debc70;
+    margin-bottom: 10px;
+}
+
+.section-desc {
+    color: #a0a2b0;
+    margin-bottom: 40px;
+}
+
+/* Padding hack formula enforcing a hard-locked 16:9 structural viewing scale ratio */
+.video-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-bottom: 56.25%; /* Math logic rule: 9 divided by 16 equals 0.5625 ratio bounds */
+    height: 0;
+    border: 3px solid #debc70;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Forces structural iframe contents to absolute pin across the parent container shell */
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* ==========================================================================
+   EXPLORE PAGE - GRID CARDS CONTENT BLOCKS
+   ========================================================================== */
+.info-section {
+    padding: 40px 0 80px 0;
+    background-color: #161720;
+}
+
+.info-section h3 {
+    text-align: center;
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.region-grid {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.region-card {
+    flex: 1 1 calc(50% - 20px);
+    min-width: 280px;
+    background-color: #1c1d27;
+    padding: 25px;
+    border-radius: 6px;
+    border-left: 4px solid #debc70; /* Distinct structural accent mark on the left margin */
+}
+
+.region-card h4 {
+    color: #debc70;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+/* ==========================================================================
+   THIRD PAGE - HORIZONTAL INTERACTIVE CHART STYLES
+   ========================================================================== */
+.chart-intro {
+    padding: 50px 0 20px 0;
+    text-align: center;
+}
+
+.chart-intro h2 {
+    font-size: 36px;
+    color: #debc70;
+    margin-bottom: 10px;
+}
+
+.display-box {
+    background-color: #1c1d27;
+    border: 2px dashed #444;
+    border-radius: 6px;
+    max-width: 500px;
+    margin: 25px auto 0 auto;
+    padding: 15px 20px;
+    font-size: 18px;
+    color: #a0a2b0;
+    transition: all 0.3s ease;
+}
+
+.display-box.active-status {
+    border-color: #debc70;
+    color: #f4f4f9;
+    background-color: #242634;
+    box-shadow: 0 4px 15px rgba(222, 188, 112, 0.2);
+}
+
+.highlight-text {
+    color: #debc70;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.chart-wrapper-horizontal {
+    background-color: #161720;
+    border: 1px solid #2a2b36;
+    border-radius: 8px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+.chart-item-h {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    cursor: pointer;
+}
+
+/* 🟢 Left container redesigned to accommodate the full rectangular card height */
+.character-info-h {
+    display: flex;
+    align-items: center;
+    width: 65px; /* Gives nice spacing horizontally */
+    margin-right: 15px;
+}
+
+/* 🟢 PERFECT FULL-CARD RECTANGULAR PRESUPPORT
+   - width & height: Configured at 55px by 72px to perfectly scale 150x195 aspect ratios.
+   - object-fit: fill -> Ensures the entire image canvas structure maps beautifully into the borders.
+*/
+.avatar-img-square {
+    width: 55px;
+    height: 72px; /* Increased height to naturally present the full vertical drawing card */
+    border-radius: 4px; 
+    border: 2px solid #debc70;
+    background-color: #111218;
+    
+    object-fit: fill; 
+    
+    overflow: hidden;
+    transition: transform 0.2s ease;
+}
+
+/* Graphic scale responses triggered during hover loops */
+.chart-item-h:hover .avatar-img-square {
+    transform: scale(1.08);
+    box-shadow: 0 0 10px rgba(222, 188, 112, 0.6);
+}
+
+/* Energy tracking bar background track calibrated to center alongside the 72px card height */
+.bar-container-h {
+    flex: 1;
+    height: 36px; /* Keeps the dynamic colored bars cleanly readable and centered */
+    background-color: #111218;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.bar-h {
+    height: 100%;
+    border-radius: 4px;
+    transition: filter 0.2s ease, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-origin: left center;
+}
+
+.chart-item-h:hover .bar-h {
+    filter: brightness(1.25);
+    transform: scaleY(1.05);
+}
+
+/* ==========================================================================
+   CUSTOM CHARACTER DISTINCT COLOR PALETTES (8 DIFFERENT THEMES)
+   ========================================================================== */
+.color-ayaka   { background: linear-gradient(to right, #3c5078, #96b4e6); }
+.color-hutao   { background: linear-gradient(to right, #8c281e, #ff463c); }
+.color-yae     { background: linear-gradient(to right, #963c5a, #f096b4); }
+.color-navia   { background: linear-gradient(to right, #8c6e28, #e6b43c); }
+.color-xianyun { background: linear-gradient(to right, #286e5a, #46b496); }
+.color-yelan   { background: linear-gradient(to right, #1e3c78, #285ae6); }
+.color-furina  { background: linear-gradient(to right, #287896, #3cc8ff); }
+.color-bennett { background: linear-gradient(to right, #aa501e, #ff7828); }
+
+/* ==========================================================================
+   FRONT PAGE WELCOME OVERLAY + SMOKE LOGO + GOTHIC BUTTON
+   ========================================================================== */
+
+/* >>> ADD YOUR BACKGROUND PHOTO HERE <<<
+   Replace the url(...) below with your own image path.
+   Example: url('../images/teyvat-bg.jpg')
+   (Note the ../ because style.css is inside the css/ folder) */
+   #welcome-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)),
+        url('../images/background0.jpg');   /* <-- CHANGE THIS LINE */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 1s ease;
+}
+
+.logo-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 50px;
+    width: 100%;
+    max-width: 36rem;
+    padding: 0 20px;
+}
+
+/* The logo PNG — glowing aura + gentle floating animation */
+#genshin-logo {
+    position: relative;
+    z-index: 2;             /* logo sits ABOVE the smoke */
+    width: 100%;
+    max-width: 30rem;
+    height: auto;
+    filter: drop-shadow(0 0 18px rgba(222, 188, 112, 0.55))
+            drop-shadow(0 0 40px rgba(255, 255, 255, 0.25));
+    animation: logoFloat 5s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+}
+
+/* The layer where smoke puffs are spawned (behind the logo) */
+#smoke-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;             /* smoke sits BEHIND the logo */
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* Each individual smoke particle (created by JavaScript) */
+.smoke {
+    position: absolute;
+    bottom: 20%;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+                rgba(220, 220, 235, 0.45) 0%,
+                rgba(180, 180, 200, 0.20) 40%,
+                rgba(180, 180, 200, 0) 70%);
+    filter: blur(8px);
+    opacity: 0;
+    animation: smokeRise 6s ease-out forwards;
+}
+
+@keyframes smokeRise {
+    0%   { transform: translateY(0) scale(0.5) translateX(0); opacity: 0; }
+    15%  { opacity: 0.7; }
+    50%  { transform: translateY(-120px) scale(1.4) translateX(20px); }
+    100% { transform: translateY(-260px) scale(2.2) translateX(-15px); opacity: 0; }
+}
+
+/* "ENTER THE WORLD" button — Gothic / fancy styling.
+   To switch fonts, put 'UnifrakturMaguntia' first for heavy blackletter. */
+#enter-btn {
+    font-family: 'Cinzel Decorative', 'UnifrakturMaguntia', serif;
+    font-weight: 900;
+    font-size: 26px;
+    letter-spacing: 2px;
+    color: #f5e6c0;
+    background: linear-gradient(145deg, #2a2410, #4a3c18);
+    border: 2px solid #debc70;
+    border-radius: 10px;
+    padding: 16px 55px;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(222, 188, 112, 0.4),
+                inset 0 0 12px rgba(222, 188, 112, 0.25);
+    text-shadow: 0 0 8px rgba(222, 188, 112, 0.8);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+#enter-btn:hover {
+    transform: scale(1.08);
+    background: linear-gradient(145deg, #4a3c18, #6b5520);
+    box-shadow: 0 0 30px rgba(222, 188, 112, 0.8),
+                inset 0 0 18px rgba(222, 188, 112, 0.4);
+}
+
+.hidden-overlay {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Page four - Log In System
+   ========================================================================== */
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+}
+
+.join-section {
+    width: 100%;
+    max-width: 520px;
+    text-align: center;
+}
+
+.section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 2.2rem;
+    color: #fcd34d;
+    letter-spacing: 2px;
+    margin-bottom: 0.5rem;
+}
+
+.title-underline {
+    width: 120px;
+    height: 3px;
+    background: linear-gradient(90deg, #38bdf8, #a7f3d0);
+    margin: 0.75rem auto 1.5rem auto;
+    border-radius: 2px;
+}
+
+.section-subtitle {
+    color: #94a3b8;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 2.5rem;
+}
+
+/* --- Card & Form Controls --- */
+.form-card {
+    background-color: #0f172a; /* Slightly lighter card wrapper background */
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 2.5rem 2.5rem;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #cbd5e1;
+    margin-bottom: 0.5rem;
+}
+
+.form-group input, 
+.form-group select {
+    width: 100%;
+    background-color: #1e293b; /* Dark inputs fields */
+    border: 1px solid #334155;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    color: #f8fafc;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+    color: #475569;
+}
+
+.form-group input:focus, 
+.form-group select:focus {
+    border-color: #fcd34d;
+    box-shadow: 0 0 0 2px rgba(252, 211, 77, 0.2);
+}
+
+/* Styling custom dropdown arrow container */
+.select-wrapper {
+    position: relative;
+}
+
+.form-group select {
+    appearance: none; /* Clear native styling arrow */
+    cursor: pointer;
+}
+
+.select-wrapper::after {
+    content: '▼';
+    font-size: 0.7rem;
+    color: #94a3b8;
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* --- Submit Action --- */
+.btn-submit {
+    width: 100%;
+    background-color: #f9b16e; /* Warm orange tint button */
+    color: #111827;
+    border: none;
+    border-radius: 20px; /* Fully rounded edge button */
+    padding: 0.85rem;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-submit:hover {
+    background-color: #f79d4c;
+}
+
+.btn-submit:active {
+    transform: scale(0.99);
+}
+
+/* Responsive adjustment for small monitors or mobile layouts */
+@media(max-width: 768px) {
+    .navbar {
+        padding: 1rem 1.5rem;
+    }
+    .nav-links .nav-item {
+        display: none; /* Keeps it simple on mobile screens */
+    }
+    .form-card {
+        padding: 1.5rem;
+    }
+}
