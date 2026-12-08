@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join Us | Genshin Impact Community</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Genshin Player Community</div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="joinUs.html" class="active">Join Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="join-section">
+            <h1 class="section-title">JOIN THE COMMUNITY</h1>
+            <div class="title-underline"></div>
+            <p class="section-subtitle">
+                Sign up to receive build guides, event reminders, and Abyss reset alerts.
+            </p>
+
+            <div class="form-card">
+                <form action="#" method="POST">
+                    
+                    <div class="form-group">
+                        <label for="traveler-name">Traveler Name</label>
+                        <input type="text" id="traveler-name" placeholder="e.g. Aether" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="you@example.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="element">Favourite Element</label>
+                        <div class="select-wrapper">
+                            <select id="element" required>
+                                <option value="" disabled selected>-- Choose one --</option>
+                                <option value="anemo">Anemo</option>
+                                <option value="geo">Geo</option>
+                                <option value="electro">Electro</option>
+                                <option value="dendro">Dendro</option>
+                                <option value="hydro">Hydro</option>
+                                <option value="pyro">Pyro</option>
+                                <option value="cryo">Cryo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                <div class="form-group">
+                    <label>Traveler Gender</label>
+                    <div class="radio-group" style="display: flex; gap: 24px; margin-top: 10px; align-items: center;">
+        
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 400; color: #cbd5e1; user-select: none;">
+                            <input type="radio" name="gender" value="male" required 
+                                style="width: 16px; height: 16px; margin: 0; cursor: pointer; outline: none; accent-color: #fcd34d;"> 
+                            <span>Male</span>
+                        </label>
+        
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 400; color: #cbd5e1; user-select: none;">
+                            <input type="radio" name="gender" value="female" required 
+                                style="width: 16px; height: 16px; margin: 0; cursor: pointer; outline: none; accent-color: #fcd34d;"> 
+                            <span>Female</span>
+                        </label>
+
+                        </div>
+                    </div>
+
+                <div class="form-group">
+                    <label>Interests (Select all that apply)</label>
+                    <div class="checkbox-group" style="display: flex; flex-direction: column; gap: 10px; margin-top: 10px;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 400;">
+                            <input type="checkbox" name="interests" value="Map" style="width: 16px; height: 16px; accent-color: #fcd34d;"> Explore Map
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 400;">
+                            <input type="checkbox" name="interests" value="Abyss" style="width: 16px; height: 16px; accent-color: #fcd34d;"> Run Abyss
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 400;">
+                            <input type="checkbox" name="interests" value="Progression" style="width: 16px; height: 16px; accent-color: #fcd34d;"> Character Progression
+                        </label>
+                        </div>
+                    </div>
+
+    
+
+                    <div class="button-group" style="display: flex; gap: 15px; margin-top: 1.5rem;">
+                        <button type="submit" class="btn-submit" style="flex: 2; margin-top: 0;">Subscribe</button>
+                        <button type="reset" class="btn-reset" style="flex: 1; background-color: #334155; color: #f8fafc; border: none; border-radius: 20px; padding: 0.85rem; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background-color 0.2s;">Reset</button>
+                    </div>
+
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>2026 Teyvat Travelers Fan Club. Created for ITE3006 EA2.</p>
+        <div class="external-links">
+            <p>Official Resources: 
+                <a href="https://genshin.hoyoverse.com/" target="_blank">Official Site</a> | 
+                <a href="https://hoyolab.com/" target="_blank">HoYoLAB</a>
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
