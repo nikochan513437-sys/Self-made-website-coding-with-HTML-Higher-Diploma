@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Genshin Player Community | Genshin Impact Community</title>
+    <!-- Link to external CSS file as required by folder organization -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- GOTHIC / FANCY FONTS for the Enter button -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- =====================================================
+         FRONT PAGE WELCOME OVERLAY
+         ===================================================== -->
+    <div id="welcome-overlay">
+        <div class="logo-wrapper">
+            <!-- Smoke particles get injected into this layer by JS -->
+            <div id="smoke-layer"></div>
+
+            <!-- =================================================
+                 >>> ADD YOUR GENSHIN LOGO PNG HERE <<<
+                 Change the src below to your own logo file.
+                 A transparent PNG works best.
+                 Example: src="images/genshin-logo.png"
+                 ================================================= -->
+            <img id="genshin-logo"
+                 src="images/genshin-logo.png"
+                 alt="Genshin Impact">
+        </div>
+
+        <button id="enter-btn">Enter the World</button>
+    </div>
+
+    <!-- Main Navigation Menu (CSS-powered layout) -->
+    <header class="main-header">
+        <div class="logo">Genshin Player Community</div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="joinUs.html" class="active">Join Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Web Aim Introduction Section -->
+    <section class="intro-section">
+        <div class="container">
+            <h1>Welcome, Traveler!</h1>
+            <p class="web-aim">
+                Our mission is to unite Genshin Impact players from all horizons. Whether you are looking for co-op partners to conquer the spiral abyss, seeking build guides for your favorite characters, or wanting to share your fan art, this community is your ultimate sanctuary in Teyvat.
+            </p>
+        </div>
+    </section>
+
+    <!-- Community Image Gallery Section -->
+    <main class="gallery-section">
+        <div class="container">
+            <h2>Community Highlights</h2>
+            <div class="image-grid">
+                
+                <div class="gallery-item">
+                    <a href="explore.html">
+                        <img src="images/community1.jpg" alt="Co-op boss fight gathering">
+                    </a>
+                    <div class="caption">
+                    <h3>Track Maps</h3>
+                    <p>
+                        Interactive treasure and chest locations to make 100% region
+                        exploration fast and rewarding.
+                    </p></div>
+                </div>
+
+                <div class="gallery-item">
+                    <a href="chart.html">
+                        <img src="images/community2.jpg" alt="Character build strategy discussion">
+                    </a>
+                    <div class="caption">
+                    <h3>Clear End-Game</h3>
+                    <p>
+                        Spiral Abyss line-ups, rotations, and usage statistics to help
+                        you conquer Floor 12 with confidence.
+                    </p></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer with Outside Links -->
+    <footer class="main-footer">
+        <p>2026 Teyvat Travelers Fan Club. Created for ITE3006 EA2.</p>
+        <div class="external-links">
+            <p>Official Resources: 
+                <a href="https://genshin.hoyoverse.com/" target="_blank">Official Site</a> | 
+                <a href="https://hoyolab.com/" target="_blank">HoYoLAB</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Background music (autoplay/muted removed — the Enter button starts it) -->
+    <audio id="bg-music" src="audio/background.mp3" loop></audio>
+
+    <button id="music-toggle-btn" class="music-btn playing" title="Play/Pause Music">
+        <span id="music-icon">🔊</span>
+    </button>
+
+    <script>
+        const overlay    = document.getElementById('welcome-overlay');
+        const enterBtn   = document.getElementById('enter-btn');
+        const smokeLayer = document.getElementById('smoke-layer');
+        const music      = document.getElementById('bg-music');
+        const btn        = document.getElementById('music-toggle-btn');
+        const icon       = document.getElementById('music-icon');
+
+        function setPlayingState() {
+            icon.textContent = '🔊';
+            btn.classList.add('playing');
+        }
+        function setPausedState() {
+            icon.textContent = '🔇';
+            btn.classList.remove('playing');
+        }
+
+        /* ---- Continuously generate smoke puffs around the logo ---- */
+        function spawnSmoke() {
+            const puff = document.createElement('div');
+            puff.className = 'smoke';
+            puff.style.left = Math.random() * 100 + '%';
+            const size = 60 + Math.random() * 70;
+            puff.style.width = size + 'px';
+            puff.style.height = size + 'px';
+            puff.style.animationDuration = (5 + Math.random() * 3) + 's';
+            smokeLayer.appendChild(puff);
+            setTimeout(() => puff.remove(), 9000);
+        }
+        const smokeInterval = setInterval(spawnSmoke, 400);
+
+        /* ---- "Enter the World" click: start music + reveal main page ---- */
+        enterBtn.addEventListener('click', () => {
+            music.muted = false;
+            music.volume = 0.5;
+            music.play().then(setPlayingState).catch(setPausedState);
+
+            overlay.classList.add('hidden-overlay');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                clearInterval(smokeInterval); // stop making smoke once hidden
+            }, 1000);
+        });
+
+        /* ---- Manual play/pause toggle button ---- */
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            music.muted = false;
+            if (music.paused) {
+                music.play();
+                setPlayingState();
+            } else {
+                music.pause();
+                setPausedState();
+            }
+        });
+    </script>
+
+</body>
+</html>
