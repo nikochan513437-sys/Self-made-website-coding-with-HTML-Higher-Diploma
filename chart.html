@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>End-Game Stats | Genshin Impact Community</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">Genshin Player Community</div>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="joinUs.html" class="active">Join Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="chart-intro">
+        <div class="container">
+            <h2>Spiral Abyss End-Game Usage Rates</h2>
+            <p class="section-desc">Interactive horizontal chart representing character pick-rates. Hover over or tap any character bar to inspect dynamic metrics!</p>
+            
+            <div id="stats-display-box" class="display-box">
+                Hover over a bar to view stats
+            </div>
+        </div>
+    </section>
+
+    <main class="chart-section">
+        <div class="container">
+            <div class="chart-wrapper-horizontal">
+                
+                <div class="chart-item-h" data-name="ZiBai" data-rate="96.6%">
+                    <div class="character-info-h">
+                        <img src="images/ZiBai.png" alt="ZiBai" class="avatar-img-square">
+                    </div>
+                    <div class="bar-container-h">
+                        <div class="bar-h color-ayaka" style="width: 96.6%;"></div>
+                    </div>
+                </div>
+
+                <div class="chart-item-h" data-name="Columbina Hyposelenia" data-rate="92.3%">
+                    <div class="character-info-h">
+                        <img src="images/ColumbinaHyposelenia.png" alt="Columbina Hyposelenia" class="avatar-img-square">
+                    </div>
+                    <div class="bar-container-h">
+                        <div class="bar-h color-hutao" style="width: 92.3%;"></div>
+                    </div>
+                </div>
+
+                <div class="chart-item-h" data-name="Linnea" data-rate="85.6%">
+                    <div class="character-info-h">
+                        <img src="images/Linnea.png" alt="Linnea" class="avatar-img-square">
+                    </div>
+                    <div class="bar-container-h">
+                        <div class="bar-h color-yae" style="width: 85.6%;"></div>
+                    </div>
+                </div>
+
+                <div class="chart-item-h" data-name="Mavuika" data-rate="69.9%">
+                    <div class="character-info-h">
+                        <img src="images/Mavuika.png" alt="Mavuika" class="avatar-img-square">
+                    </div>
+                    <div class="bar-container-h">
+                        <div class="bar-h color-navia" style="width: 69.9%;"></div>
+                    </div>
+                </div>
+
+                <div class="chart-item-h" data-name="Citlali" data-rate="68.4%">
+                    <div class="character-info-h">
+                        <img src="images/Citlali.png" alt="Citlali" class="avatar-img-square">
+                    </div>
+                    <div class="bar-container-h">
+                        <div class="bar-h color-xianyun" style="width: 68.4%;"></div>
+                    </div>
+                </div>
+
+                <div class="chart-item-h" data-name="Xilonen" data-rate="60.9%">
+                    <div class="character-info-h">
+                        <img src="images/Xilonen.png" alt="Xilonen" class="avatar-img-square">
+                    </div>
+                    <div class="bar-container-h">
+                        <div class="bar-h color-yelan" style="width: 60.9%;"></div>
+                    </div>
+                </div>
+
+                <div class="chart-item-h" data-name="Furina" data-rate="57.7%">
+                    <div class="character-info-h">
+                        <img src="images/Furina.png" alt="Furina" class="avatar-img-square">
+                    </div>
+                    <div class="bar-container-h">
+                        <div class="bar-h color-furina" style="width: 57.7%;"></div>
+                    </div>
+                </div>
+
+                <div class="chart-item-h" data-name="Chasca" data-rate="55.4%">
+                    <div class="character-info-h">
+                        <img src="images/Chasca.png" alt="Chasca" class="avatar-img-square">
+                    </div>
+                    <div class="bar-container-h">
+                        <div class="bar-h color-bennett" style="width: 55.4%;"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <footer class="main-footer">
+        <p>2026 Teyvat Travelers Fan Club. Created for ITE3006 EA2.</p>
+        <div class="external-links">
+            <p>Official Resources: 
+                <a href="https://genshin.hoyoverse.com/" target="_blank">Official Site</a> | 
+                <a href="https://hoyolab.com/" target="_blank">HoYoLAB</a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        const chartItems = document.querySelectorAll('.chart-item-h');
+        const displayBox = document.getElementById('stats-display-box');
+
+        chartItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                const name = item.getAttribute('data-name');
+                const rate = item.getAttribute('data-rate');
+                displayBox.innerHTML = `<strong>${name}</strong> Usage Rate: <span class="highlight-text">${rate}</span>`;
+                displayBox.classList.add('active-status');
+            });
+
+            item.addEventListener('mouseleave', () => {
+                displayBox.innerHTML = "Hover over a bar to view stats";
+                displayBox.classList.remove('active-status');
+            });
+        });
+    </script>
+</body>
+</html>
