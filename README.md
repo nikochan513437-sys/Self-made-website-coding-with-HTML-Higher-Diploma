@@ -1,2 +1,1 @@
-# Self-made-website-coding-with-HTML-Higher-Diploma
-This is a Genshin Impact game introduce + game fans  website i code with HTML in my course Information Technology Essentials - Web of Game Software Development Higher Diploma
+Simply click in this link to play https://nikochan513437-sys.github.io/Chinese-Idiom-Game/ or in deployment and then first link
